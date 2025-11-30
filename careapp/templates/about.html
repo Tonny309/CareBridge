@@ -1,0 +1,57 @@
+{% extends 'starter-page.html' %}
+
+{% load static %}
+
+{% block title %} About Us - CareBridge {% endblock %}
+
+
+ {% block content %}
+  <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4 gx-5">
+
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="200">
+            <img src="{% static 'assets/img/about.jpg'%}" class="img-fluid" alt="">
+            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+          </div>
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <h3>About Us</h3>
+            <p>
+WEMALAB is a dedicated medical laboratory committed to delivering accurate, reliable, and timely diagnostic services. We combine modern technology with a highly skilled team to ensure every test is handled with precision, confidentiality, and care.            </p>
+            <ul>
+              <li>
+                <i class="fa-solid fa-vial-circle-check"></i>
+                <div>
+                  <h5>Dedicated to Patient-Centered Care</h5>
+                  <p>We work hard to ensure every client receives high-quality laboratory services with comfort, safety, and professionalism. From sample collection to result delivery, we prioritize accuracy and a smooth patient experience.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-pump-medical"></i>
+                <div>
+                  <h5>Exceptional Service With Professional Care</h5>
+                  <p>We deliver dependable laboratory services by combining expertise, modern equipment, and a patient-focused approach. Every test is processed with care, ensuring fast, accurate, and reliable results for all.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-heart-circle-xmark"></i>
+                <div>
+                  <h5>Advanced Testing for Better Health</h5>
+                  <p>WEMALAB provides dependable laboratory services designed to support accurate medical decisions. With modern diagnostic tools and strict quality controls, we ensure every result is precise, timely, and trustworthy./p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+
+ {% endblock %}

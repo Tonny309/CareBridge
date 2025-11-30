@@ -1,0 +1,198 @@
+{% extends 'starter-page.html' %}
+
+{% load static %}
+
+{% block title %} Make An Appointment {% endblock %}
+
+{% block content %}
+
+   
+   {% for message in messages  %}
+
+      <p class="alert alert-success">{{ message }}</p>
+
+   {% endfor %}
+
+    <style>
+
+
+    /* Background Image Fade */
+#appointment {
+  position: relative;
+  padding: 80px 0;
+}
+
+.appointment-bg {
+background: linear-gradient(rgba(224, 247, 250, 0.6), rgba(240, 248, 255, 0.6)),
+            url("{% static 'assets/img/medilab.jpg' %}") no-repeat center center fixed;
+  filter: brightness(0.35);
+  opacity: 0.25;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Card Container */
+.appointment-card {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  border-radius: 22px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  transition: 0.4s ease;
+}
+
+.appointment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+/* Illustration */
+.appointment-illustration img {
+  width: 100%;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Inputs & Selects */
+#appointment .form-control,
+#appointment .form-select {
+  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+#appointment .form-control:focus,
+#appointment .form-select:focus {
+  border-color: #00b6ed;
+  box-shadow: 0 0 8px rgba(0,182,237,0.5);
+}
+
+/* Button */
+.appt-btn {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  border: none;
+  padding: 12px 35px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,114,255,0.4);
+  transition: 0.3s;
+}
+
+.appt-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(to right, #0099e6, #005ec4);
+  box-shadow: 0 8px 20px rgba(0,114,255,0.5);
+}
+
+
+
+
+
+    </style>
+
+
+
+   
+<!-- Appointment Section -->
+<section id="appointment" class="appointment section">
+
+  <!-- Background Overlay -->
+  <div class="appointment-bg"></div>
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Book an Appointment</h2>
+    <p>Your health matters. Schedule your test or consultation at Wema Medilab—fast, accurate and trusted diagnostics in Nairobi.</p>
+  </div>
+
+  <div class="container appointment-card" data-aos="zoom-in" data-aos-delay="150">
+
+    <div class="row">
+
+      <!-- Left Illustration -->
+      <div class="col-md-5 appointment-illustration d-none d-md-block">
+        <img src="{% static 'assets/img/appointment.jpg' %}" alt="Medical Illustration">
+      </div>
+
+      <!-- Right Form -->
+      <div class="col-md-7">
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <input type="text" class="form-control" name="name" placeholder="Your Name" required="">
+            </div>
+
+            <div class="col-md-6 form-group mt-3 mt-md-0">
+              <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mt-3">
+              <input type="tel" class="form-control" name="phone" placeholder="Your Phone" required="">
+            </div>
+
+            <div class="col-md-6 form-group mt-3">
+              <input type="datetime-local" class="form-control" name="date" required="">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mt-3">
+              <select class="form-select" name="department" required="">
+                <option value="">Select Department</option>
+                <option value="Pathology">Pathology</option>
+                <option value="Clinical Chemistry">Clinical Chemistry</option>
+                <option value="Microbiology">Microbiology</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 form-group mt-3">
+              <select class="form-select" name="doctor" required="">
+                <option value="">Select Doctor</option>
+                <option value="Dr. Wema">Dr. Wema</option>
+                <option value="Dr. Kimani">Dr. Kimani</option>
+                <option value="Dr. Alice">Dr. Alice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <textarea class="form-control" name="message" rows="4" placeholder="Additional Message (Optional)"></textarea>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="appt-btn">Make an Appointment</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+{% endblock %}

@@ -7,7 +7,7 @@ from careapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    path('index/', views.index, name="index"),
+    path('', views.index, name="index"),
 
     path('starter/', views.starter, name="starter"),
 
@@ -23,7 +23,7 @@ urlpatterns = [
 
     path('edit/<int:id>', views.edit),
 
-    path('', views.register, name="register"),
+    path('register/', views.register, name="register"),
     path('login/', views.login_user, name="login"),
 
 
